@@ -15,7 +15,7 @@
 <meta property="og:locale" content="he_IL">
 <meta property="og:site_name" content="רק בבליך">
 <meta property="og:title" content="רק בבליך: משחק המילים של תיכון בליך">
-<meta property="og:description" content="כמה תשובות נדירות על בליך תמצאו ב־25 שניות? מורים, מגמות, המנש וכל מה שרק אנחנו יודעים.">
+<meta property="og:description" content="תשובה אחת לכל שאלה על בליך: כמה נדירה תצליחו למצוא? מורים, מגמות, המנש וכל מה שרק אנחנו יודעים.">
 <meta property="og:url" content="https://rak-beblich.github.io/">
 <meta property="og:image" content="https://rak-beblich.github.io/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -104,8 +104,8 @@ details ol{margin:4px 0 12px;padding-inline-start:20px}
     <summary>איך משחקים?</summary>
     <ol>
       <li>בכל שאלה יש נושא ו־25 שניות.</li>
-      <li>כתבו כמה שיותר תשובות, ואחרי כל אחת לחצו Enter.</li>
-      <li>כל תשובה שווה נקודות לפי כמה היא נדירה:</li>
+      <li>בכל שאלה תופסים תשובה אחת. אם היא לא ברשימה, מנסים שוב עד שהזמן נגמר.</li>
+      <li>התשובה הראשונה שנמצאת ברשימה סוגרת את השאלה, ושווה נקודות לפי כמה היא נדירה:</li>
     </ol>
     <div class="tiers" id="tiers"></div>
   </details>
@@ -162,7 +162,7 @@ form{display:flex;gap:10px;align-items:flex-end;margin:0}
   <div id="fb" aria-live="polite"></div>
   <div class="rows" id="found"></div>
   <div class="play-foot">
-    <button class="link" id="b-done">סיימתי עם השאלה</button>
+    <button class="link" id="b-done">לדלג על השאלה (0 נקודות)</button>
     <span class="tiny" id="qfoot">תשובות זמניות</span>
   </div>
 </section>
@@ -187,7 +187,7 @@ form{display:flex;gap:10px;align-items:flex-end;margin:0}
     <div class="badge miss" id="smiss"></div>
   </div>
   <p class="tiny" id="sbasis" style="margin:-6px 0 12px" hidden></p>
-  <h2>התשובות שלך</h2>
+  <h2>התשובה שלך</h2>
   <div class="rows sum-list" id="sfound"></div>
   <h2>הכי נפוצות</h2>
   <div class="rows sum-list" id="stop"></div>
@@ -418,7 +418,7 @@ function startRun(){refreshCounts();S.run={ids:shuffle([...QS.keys()]).slice(0,R
 function startRound(){
   const q=QS[S.run.ids[S.run.r]];
   cur={q,sc:scoring(q),found:[],miss:[],end:performance.now()+T*1000,last:-1};
-  $("qnum").textContent=`שאלה ${S.run.r+1} מתוך ${R}: תנו כמה שיותר`;
+  $("qnum").textContent=`שאלה ${S.run.r+1} מתוך ${R}: תשובה אחת`;
   $("prompt").textContent=q.p;$("score").textContent=S.run.score;
   $("found").innerHTML="";$("fb").textContent="";$("fb").className="";$("inp").value="";
   show("s-play");$("inp").focus();clearInterval(timer);timer=setInterval(tick,100);tick();
@@ -430,32 +430,28 @@ function tick(){
 }
 function fb(html,bad){const e=$("fb");e.innerHTML=html;e.className=bad?"bad":"";if(bad){const i=$("inp");i.classList.remove("shake");void i.offsetWidth;i.classList.add("shake")}}
 function submit(){
-  if(!cur)return;const v=$("inp").value.trim();if(!v)return;$("inp").value="";
+  if(!cur)return;const v=$("inp").value.trim();if(!norm(v))return;$("inp").value="";
+  /* one correct answer per question, like Nadir: a wrong one can be tried again, the first right one ends the question */
   const it=lookup(cur.q,v);
-  if(!it){const k=norm(v);if(k&&cur.miss.length<30&&!cur.miss.some(m=>norm(m)===k))cur.miss.push(v.slice(0,40));fb(`״${esc(v)}״ לא ברשימה. נסו משהו אחר`,true);return}
-  if(cur.found.includes(it)){fb(`״${esc(it.w)}״ כבר כתבתם`,true);return}
-  const s=cur.sc.m.get(it);
-  cur.found.push(it);S.run.score+=s.v;$("score").textContent=S.run.score;
-  const t=TIERS[s.v];
-  fb(`<span class="stamp" style="--b:${t.b};--c:${t.c||"#10225e"}"><b>${s.v}</b>${t.n}!</span><span>${s.pct==null?t.d:pctTxt(s.pct)}</span>`);
-  $("found").insertAdjacentHTML("afterbegin",row(it,s,"new"));
+  if(!it){const k=norm(v);if(cur.miss.length<30&&!cur.miss.some(m=>norm(m)===k))cur.miss.push(v.slice(0,40));fb(`״${esc(v)}״ לא ברשימה. נסו שוב`,true);return}
+  cur.found.push(it);endRound();
 }
 function endRound(){
   clearInterval(timer);if(!cur)return;const {q,sc,found,miss}=cur;cur=null;
   const pts=it=>sc.m.get(it).v,r=it=>row(it,sc.m.get(it));
-  const got=found.reduce((s,x)=>s+pts(x),0);
+  const got=found.reduce((s,x)=>s+pts(x),0);S.run.score+=got;
   record(q.id,found.map(x=>x.w),miss);
   S.run.rounds.push({i:QS.indexOf(q),f:found.map(x=>x.w),m:got,rare:found.filter(x=>pts(x)>=75).length});S.run.r++;
   $("snum").textContent=`שאלה ${S.run.r} מתוך ${R}: ${q.p}`;
   $("stitle").textContent=`צברתם ${got}`;
   const missed=q.list.filter(x=>!found.includes(x));
-  $("smiss").innerHTML=`עוד ${missed.length}<br>תשובות<br>שלא מצאתם`;
+  $("smiss").innerHTML=found.length?`${TIERS[pts(found[0])].n}`:"0<br>נקודות";
   $("sbasis").textContent=sc.live?`הנקודות בשאלה הזאת לפי ${sc.n} שחקנים`:DB.on?`בשאלה הזאת שיחקו עד עכשיו ${sc.n} מתוך ${STORE.minPlayers} שחקנים, אז הנקודות הן הערכה`:"";
   $("sbasis").hidden=!$("sbasis").textContent;
-  $("sfound").innerHTML=found.length?found.slice().sort((a,b)=>pts(b)-pts(a)).map(r).join(""):`<p class="hand" style="margin:6px 0">לא נמצאו תשובות הפעם. בשאלה הבאה נסו גם את הדברים הכי פשוטים.</p>`;
+  $("sfound").innerHTML=found.length?found.map(r).join(""):`<p class="hand" style="margin:6px 0">לא הייתה תשובה מהרשימה הפעם, אז 0 נקודות.</p>`;
   const top=sc.live?q.list.filter(x=>sc.m.get(x).pct>0).sort((a,b)=>sc.m.get(b).pct-sc.m.get(a).pct).slice(0,3):q.list.filter(x=>pts(x)===10).slice(0,3);
   $("stop").innerHTML=top.map(r).join("")||`<p class="hand" style="margin:6px 0">עוד אין תשובות נפוצות בשאלה הזאת.</p>`;
-  $("srare").innerHTML=shuffle(missed.filter(x=>pts(x)===100)).slice(0,3).map(r).join("")||`<p class="hand" style="margin:6px 0">מצאתם את כל הקומבואים. כל הכבוד!</p>`;
+  $("srare").innerHTML=shuffle(missed.filter(x=>pts(x)===100)).slice(0,3).map(r).join("")||`<p class="hand" style="margin:6px 0">תפסתם את הקומבו. כל הכבוד!</p>`;
   $("b-next").textContent=S.run.r<R?"לשאלה הבאה":"לתוצאה הסופית";
   show("s-sum");$("b-next").focus({preventScroll:true});
 }
@@ -469,7 +465,7 @@ function endRun(){
   const mx=Math.max(1,...run.rounds.map(r=>r.m));
   $("ebars").innerHTML=run.rounds.map(r=>`<div class="bar"><span>${esc((QS[r.i]||{p:""}).p)}</span><i><u style="width:${r.m/mx*100}%"></u></i><b>${r.m}</b></div>`).join("");
   const rare=run.rounds.reduce((s,r)=>s+r.rare,0);
-  $("erare").textContent=rare?`מצאתם ${rare} תשובות ברמת חצי פיתה סלטים ומעלה`:"בסיבוב הבא נסו לחשוב על תשובות שאף אחד לא יגיד";
+  $("erare").textContent=rare?`${rare===1?"תשובה אחת":rare+" תשובות"} שלכם ברמת חצי פיתה סלטים ומעלה`:"בסיבוב הבא נסו לחשוב על תשובות שאף אחד לא יגיד";
   S.run=null;show("s-end");$("b-again").focus({preventScroll:true});
 }
 

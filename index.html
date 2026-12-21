@@ -389,13 +389,14 @@ function record(qid,answers,misses){
 /* points for every answer of a question: by real players once there are enough, otherwise the hand-set guess */
 function scoring(q){
   const c=COUNTS[q.id],n=c?c.n:0,live=DB.on&&n>=STORE.minPlayers,m=new Map();
-  q.list.forEach(it=>{if(live){const pct=(c.a[it.w]||0)/n;m.set(it,{v:tierOf(pct),pct})}else m.set(it,{v:it.v,pct:null})});
+  q.list.forEach(it=>{const k=n?(c.a[it.w]||0):null;if(live){const pct=k/n;m.set(it,{v:tierOf(pct),pct,k,n})}else m.set(it,{v:it.v,pct:null,k,n})});
   return{live,n,m};
 }
-const pctTxt=p=>p===0?"אף אחד עוד לא כתב":p<.01?"פחות מ־1% כתבו":`${Math.round(p*100)}% כתבו`;
 
 const dot=v=>`<span class="dot" style="--b:${TIERS[v].b};--c:${TIERS[v].c||"#10225e"}">${v}</span>`;
-const row=(it,s,cls)=>`<div class="row ${cls||""}"><span class="w">${esc(it.w)}</span><small>${TIERS[s.v].n}<br>${s.pct==null?TIERS[s.v].d:pctTxt(s.pct)}</small>${dot(s.v)}</div>`;
+/* how many players guessed it: "3 מתוך 12 שחקנים (25%)", or the tier's description before anyone played */
+const cntTxt=s=>s.k==null?TIERS[s.v].d:s.k===0?`אף אחד מ־${s.n} השחקנים`:`${s.k} מתוך ${s.n} ${s.n===1?"שחקן":"שחקנים"}${s.pct==null?"":s.pct<.01?" (פחות מ־1%)":` (${Math.round(s.pct*100)}%)`}`;
+const row=(it,s,cls)=>`<div class="row ${cls||""}"><span class="w">${esc(it.w)}</span><small>${TIERS[s.v].n}<br>${cntTxt(s)}</small>${dot(s.v)}</div>`;
 
 /* ---------- state ---------- */
 let S={best:0,run:null},cur=null,timer=0;
@@ -446,10 +447,10 @@ function endRound(){
   $("stitle").textContent=`צברתם ${got}`;
   const missed=q.list.filter(x=>!found.includes(x));
   $("smiss").innerHTML=found.length?`${TIERS[pts(found[0])].n}`:"0<br>נקודות";
-  $("sbasis").textContent=sc.live?`הנקודות בשאלה הזאת לפי ${sc.n} שחקנים`:DB.on?`בשאלה הזאת שיחקו עד עכשיו ${sc.n} מתוך ${STORE.minPlayers} שחקנים, אז הנקודות הן הערכה`:"";
+  $("sbasis").textContent=sc.live?`הנקודות בשאלה הזאת לפי ${sc.n} שחקנים שענו לפניכם`:!DB.on?"":sc.n?`בשאלה הזאת ענו לפניכם ${sc.n} ${sc.n===1?"שחקן":"שחקנים"}. עד ${STORE.minPlayers} שחקנים הנקודות הן הערכה`:`אתם מהשחקנים הראשונים בשאלה הזאת, אז הנקודות הן הערכה`;
   $("sbasis").hidden=!$("sbasis").textContent;
   $("sfound").innerHTML=found.length?found.map(r).join(""):`<p class="hand" style="margin:6px 0">לא הייתה תשובה מהרשימה הפעם, אז 0 נקודות.</p>`;
-  const top=sc.live?q.list.filter(x=>sc.m.get(x).pct>0).sort((a,b)=>sc.m.get(b).pct-sc.m.get(a).pct).slice(0,3):q.list.filter(x=>pts(x)===10).slice(0,3);
+  const top=sc.n?q.list.filter(x=>sc.m.get(x).k>0).sort((a,b)=>sc.m.get(b).k-sc.m.get(a).k).slice(0,3):q.list.filter(x=>pts(x)===10).slice(0,3);
   $("stop").innerHTML=top.map(r).join("")||`<p class="hand" style="margin:6px 0">עוד אין תשובות נפוצות בשאלה הזאת.</p>`;
   $("srare").innerHTML=shuffle(missed.filter(x=>pts(x)===100)).slice(0,3).map(r).join("")||`<p class="hand" style="margin:6px 0">תפסתם את הקומבו. כל הכבוד!</p>`;
   $("b-next").textContent=S.run.r<R?"לשאלה הבאה":"לתוצאה הסופית";

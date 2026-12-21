@@ -189,10 +189,7 @@ form{display:flex;gap:10px;align-items:flex-end;margin:0}
   <p class="tiny" id="sbasis" style="margin:-6px 0 12px" hidden></p>
   <h2>התשובה שלך</h2>
   <div class="rows sum-list" id="sfound"></div>
-  <h2>הכי נפוצות</h2>
-  <div class="rows sum-list" id="stop"></div>
-  <h2>אוצרות שפספסת</h2>
-  <div class="rows sum-list" id="srare"></div>
+  <p class="hand" id="stoday" style="margin:10px 0 18px;font-size:19px" aria-live="polite" hidden></p>
   <button class="pill" id="b-next" style="width:100%"></button>
 </section>
 
@@ -394,8 +391,8 @@ function scoring(q){
 }
 
 const dot=v=>`<span class="dot" style="--b:${TIERS[v].b};--c:${TIERS[v].c||"#10225e"}">${v}</span>`;
-/* how many players guessed it: "3 מתוך 12 שחקנים (25%)", or the tier's description before anyone played */
-const cntTxt=s=>s.k==null?TIERS[s.v].d:s.k===0?`אף אחד מ־${s.n} השחקנים`:`${s.k} מתוך ${s.n} ${s.n===1?"שחקן":"שחקנים"}${s.pct==null?"":s.pct<.01?" (פחות מ־1%)":` (${Math.round(s.pct*100)}%)`}`;
+/* how rare it is overall: "25% מכל השחקנים" once there are enough players, otherwise the tier's description */
+const cntTxt=s=>s.pct==null?TIERS[s.v].d:s.pct===0?"אף אחד עוד לא ענה את זה":s.pct<.01?"פחות מ־1% מכל השחקנים":`${Math.round(s.pct*100)}% מכל השחקנים`;
 const row=(it,s,cls)=>`<div class="row ${cls||""}"><span class="w">${esc(it.w)}</span><small>${TIERS[s.v].n}<br>${cntTxt(s)}</small>${dot(s.v)}</div>`;
 
 /* ---------- state ---------- */
@@ -445,16 +442,23 @@ function endRound(){
   S.run.rounds.push({i:QS.indexOf(q),f:found.map(x=>x.w),m:got,rare:found.filter(x=>pts(x)>=75).length});S.run.r++;
   $("snum").textContent=`שאלה ${S.run.r} מתוך ${R}: ${q.p}`;
   $("stitle").textContent=`צברתם ${got}`;
-  const missed=q.list.filter(x=>!found.includes(x));
+  showToday(q,found[0]);
   $("smiss").innerHTML=found.length?`${TIERS[pts(found[0])].n}`:"0<br>נקודות";
   $("sbasis").textContent=sc.live?`הנקודות בשאלה הזאת לפי ${sc.n} שחקנים שענו לפניכם`:!DB.on?"":sc.n?`בשאלה הזאת ענו לפניכם ${sc.n} ${sc.n===1?"שחקן":"שחקנים"}. עד ${STORE.minPlayers} שחקנים הנקודות הן הערכה`:`אתם מהשחקנים הראשונים בשאלה הזאת, אז הנקודות הן הערכה`;
   $("sbasis").hidden=!$("sbasis").textContent;
   $("sfound").innerHTML=found.length?found.map(r).join(""):`<p class="hand" style="margin:6px 0">לא הייתה תשובה מהרשימה הפעם, אז 0 נקודות.</p>`;
-  const top=sc.n?q.list.filter(x=>sc.m.get(x).k>0).sort((a,b)=>sc.m.get(b).k-sc.m.get(a).k).slice(0,3):q.list.filter(x=>pts(x)===10).slice(0,3);
-  $("stop").innerHTML=top.map(r).join("")||`<p class="hand" style="margin:6px 0">עוד אין תשובות נפוצות בשאלה הזאת.</p>`;
-  $("srare").innerHTML=shuffle(missed.filter(x=>pts(x)===100)).slice(0,3).map(r).join("")||`<p class="hand" style="margin:6px 0">תפסתם את הקומבו. כל הכבוד!</p>`;
   $("b-next").textContent=S.run.r<R?"לשאלה הבאה":"לתוצאה הסופית";
   show("s-sum");$("b-next").focus({preventScroll:true});
+}
+/* after the answer: only how many others gave the same answer today, never the other answers, so friends can't copy */
+let todayAsk=0;
+async function showToday(q,it){
+  const e=$("stoday"),ask=++todayAsk;e.hidden=true;e.textContent="";
+  if(!it||!DB.on)return;
+  e.textContent="בודקים כמה ניחשו את זה היום...";e.hidden=false;
+  try{const k=+(await rpc("today_count",{p_question:q.id,p_answer:it.w,p_player:PLAYER}))||0;if(ask!==todayAsk)return;
+    e.textContent=k?`היום ניחשו את התשובה הזאת ${k+1} אנשים, כולל אתכם`:"אתם הראשונים שניחשו את התשובה הזאת היום"}
+  catch(err){if(ask===todayAsk)e.hidden=true}
 }
 function next(){S.run.r<R?startRound():endRun()}
 function endRun(){

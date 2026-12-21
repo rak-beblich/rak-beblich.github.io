@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://belfer123x.github.io/rak-beblich/sitemap.xml
+Sitemap: https://rak-beblich.github.io/sitemap.xml

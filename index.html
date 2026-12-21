@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>רק בבליך: משחק המילים של תיכון בליך</title>
+<meta name="description" content="רק בבליך הוא משחק מילים בעברית על תיכון בליך ברמת גן: 25 שניות לכל שאלה על מורים, מגמות, המנש ומה שרק תלמידי בליך יודעים. תשובות נדירות שוות יותר נקודות.">
+<link rel="canonical" href="https://belfer123x.github.io/rak-beblich/">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#1c49c9">
+<link rel="icon" type="image/png" href="icon-180.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="רק בבליך">
+<meta property="og:title" content="רק בבליך: משחק המילים של תיכון בליך">
+<meta property="og:description" content="כמה תשובות נדירות על בליך תמצאו ב־25 שניות? מורים, מגמות, המנש וכל מה שרק אנחנו יודעים.">
+<meta property="og:url" content="https://belfer123x.github.io/rak-beblich/">
+<meta property="og:image" content="https://belfer123x.github.io/rak-beblich/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="רק בבליך, משחק המילים של תיכון בליך">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"רק בבליך","alternateName":"משחק המילים של תיכון בליך","url":"https://belfer123x.github.io/rak-beblich/","inLanguage":"he"}</script>
+<meta name="claude:search" content="משחק מילים בעברית על תיכון, בעיצוב של מחברת משבצות כחולה עם כתם כחול גדול ומדבקות עגולות. בכל שאלה מקבלים קטגוריה ו-25 שניות לכתוב כמה שיותר תשובות, ותשובות נדירות שוות יותר נקודות. רמות הנדירות נקראות על שם התפריט של הקיוסק, מברד קטן ועד הקומבו. שבע שאלות בסיבוב ושיא אישי.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800;900&family=Playpen+Sans+Hebrew:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#10225e;--blue:#1c49c9;--sky:#8fb2f5;--mist:#dce6fb;--sun:#ffe94d;--red:#d1343f;--grid:#cddcf3;--mute:#4f5f8f;--hand:"Playpen Sans Hebrew",Rubik,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{background:#fff}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.5 Rubik,"Segoe UI",Arial,sans-serif;overflow-x:clip;background-color:#fff;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+::selection{background:var(--sun);color:var(--ink)}
+[hidden]{display:none!important}
+.app{max-width:460px;margin:0 auto;min-height:100vh;padding:0 20px 28px;position:relative}
+.blob{position:relative;margin:0 -20px;color:#fff}
+.blob svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.blob .in{position:relative;padding:58px 52px 64px 40px}
+.pill{display:flex;align-items:center;justify-content:center;min-height:56px;padding:0 26px;border:0;border-radius:28px;background:var(--ink);color:#fff;font-weight:800;font-size:20px;cursor:pointer;text-decoration:none}
+.pill:hover{background:var(--blue)}
+.pill:active{transform:translateY(2px)}
+.link{background:none;border:0;padding:0 4px;min-height:44px;color:var(--blue);font-weight:700;font-size:16px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.link:hover{color:var(--ink)}
+.badge{border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:800;line-height:1.15;box-shadow:inset 0 0 0 5px var(--b),inset 0 0 0 7px #fff;background:var(--b)}
+.hand{font-family:var(--hand)}
+.tiny{font-size:12px;color:var(--mute)}
+h2{margin:0;font-size:18px;font-weight:800}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<noscript><p style="max-width:460px;margin:20px auto;padding:0 20px">רק בבליך הוא משחק מילים על תיכון בליך ברמת גן. כדי לשחק צריך להפעיל JavaScript בדפדפן.</p></noscript>
+<main class="app">
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:flex-start;padding-top:26px}
+.top b{display:block;font-size:22px;font-weight:900;line-height:1}
+.top span{color:var(--blue);font-size:15px}
+#s-start .blob{margin-top:26px}
+#s-start h1{margin:0;font-size:clamp(56px,17vw,72px);line-height:.95;font-weight:900}
+#s-start .rule{height:2px;background:#fff;width:72%;margin:14px 0}
+#s-start .blob p{margin:0;font-weight:700;font-size:19px;line-height:1.3}
+.start-acts{display:flex;gap:16px;align-items:center;margin:8px 0 26px}
+.start-acts .pill{flex:1}
+.badges{display:flex;justify-content:space-between;gap:8px}
+.badges .badge{width:clamp(96px,28vw,116px);aspect-ratio:1;font-size:14px;padding:10px}
+.badges .big{font-size:30px;font-weight:900;line-height:1.1}
+details{margin-top:26px;background:#fff;border:2px solid var(--ink);padding:4px 16px}
+summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
+details ol{margin:4px 0 12px;padding-inline-start:20px}
+.tiers{display:grid;gap:6px;margin:6px 0 14px}
+.tiers div{display:flex;align-items:center;gap:10px}
+.dot{width:34px;height:34px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;background:var(--b);color:var(--c,var(--ink))}
+</style>
+<section id="s-start">
+  <div class="top">
+    <div><b>תיכון בליך</b><span class="hand">משחק המילים של השכבה</span></div>
+    <svg width="110" height="70" viewBox="0 0 118 74" fill="none" stroke="#10225e" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 40h106M14 70V4"/><path d="M14 40c10-30 22-30 32 0s22 30 32 0 20-30 30-6"/><path d="M108 36l4 4-4 4M10 8l4-4 4 4"/></svg>
+  </div>
+  <div class="blob">
+    <svg viewBox="0 0 430 330" preserveAspectRatio="none" aria-hidden="true"><path d="M70 52C134 6 270 18 352 22C428 26 440 128 428 208C414 300 322 334 230 306C164 286 96 318 44 266C-12 210 4 98 70 52Z" fill="#1c49c9"/></svg>
+    <div class="in">
+      <h1>רק<br>בבליך</h1>
+      <div class="rule"></div>
+      <p>מורים, מגמות וכל מה<br>שרק אנחנו יודעים</p>
+      <div class="rule"></div>
+      <p style="font-weight:800;font-size:22px">7 שאלות בסיבוב</p>
+    </div>
+  </div>
+  <div class="start-acts">
+    <button class="pill" id="b-start">בואו נתחיל</button>
+    <button class="link" id="b-cont" hidden>להמשיך סיבוב</button>
+  </div>
+  <div class="badges">
+    <div class="badge" style="--b:var(--sun)">תשובה נדירה<br>=<br>הקומבו מנש</div>
+    <div class="badge" style="--b:var(--sky)">25 שניות<br>לכל שאלה</div>
+    <div class="badge" style="--b:var(--blue);color:#fff;font-weight:700">השיא שלך<span class="big" id="best">0</span></div>
+  </div>
+  <details>
+    <summary>איך משחקים?</summary>
+    <ol>
+      <li>בכל שאלה יש נושא ו־25 שניות.</li>
+      <li>כתבו כמה שיותר תשובות, ואחרי כל אחת לחצו Enter.</li>
+      <li>כל תשובה שווה נקודות לפי כמה היא נדירה:</li>
+    </ol>
+    <div class="tiers" id="tiers"></div>
+  </details>
+  <p class="tiny" id="note" style="margin-top:14px"></p>
+</section>
+
+<style>
+#s-play .blob .in{padding:46px 52px 56px 110px}
+.kick{font-weight:700;font-size:15px;color:#cfdcff}
+#prompt{margin:2px 0 0;font-size:clamp(40px,12vw,58px);line-height:1;font-weight:900}
+.score{position:absolute;top:22px;left:-2px;width:86px;height:86px;--b:var(--sun);z-index:1}
+.score b{font-size:28px;font-weight:900;line-height:1}
+.score span{font-size:12px;font-weight:700}
+.timer-h{display:flex;justify-content:space-between;font-size:15px}
+.timer{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));border:2px solid var(--ink);height:16px;margin:6px 0 20px;background:#fff}
+.timer i{border-inline-start:1px solid var(--grid)}
+.timer i.on{background:var(--blue);border-color:#fff}
+.timer.low i.on{background:var(--red)}
+form{display:flex;gap:10px;align-items:flex-end;margin:0}
+#inp{flex:1;height:54px;border:0;border-bottom:3px solid var(--ink);background:transparent;font:600 22px var(--hand);padding:0 4px;caret-color:var(--blue);border-radius:0}
+#inp:focus{outline:0;border-color:var(--blue)}
+#inp::placeholder{color:#8f9cc4}
+#fb{min-height:48px;margin:8px 0 4px;font:600 15px/1.4 var(--hand);display:flex;align-items:center;gap:10px}
+#fb.bad{color:var(--red)}
+.shake{animation:sh .3s}
+@keyframes sh{25%{transform:translateX(6px)}75%{transform:translateX(-6px)}}
+.stamp{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:24px;background:var(--b);color:var(--c,var(--ink));font:800 15px Rubik,sans-serif;animation:pop .35s cubic-bezier(.2,1.6,.4,1)}
+.stamp b{background:#fff;color:var(--ink);border-radius:50%;width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-size:14px}
+@keyframes pop{from{transform:scale(.4) rotate(-8deg);opacity:0}}
+.rows{display:flex;flex-direction:column}
+.row{display:flex;align-items:center;gap:10px;min-height:56px;border-bottom:1.5px solid var(--ink)}
+.row .w{flex:1;font:600 23px var(--hand)}
+.row small{font-size:13px;color:var(--mute);text-align:end;line-height:1.2}
+.row .dot{width:44px;height:44px;font-size:16px}
+.row.new{animation:pop .35s}
+.play-foot{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+</style>
+<section id="s-play" hidden>
+  <div class="blob">
+    <svg viewBox="0 0 400 250" preserveAspectRatio="none" aria-hidden="true"><path d="M58 40C120 4 250 10 330 14C400 18 412 100 402 160C390 228 310 254 226 234C166 220 104 246 52 210C2 174 -2 76 58 40Z" fill="#1c49c9"/></svg>
+    <div class="in">
+      <div class="kick" id="qnum"></div>
+      <h1 id="prompt"></h1>
+    </div>
+    <div class="badge score" aria-live="polite"><b id="score">0</b><span>נקודות</span></div>
+  </div>
+  <div class="timer-h hand"><span id="secs">נשארו 25 שניות</span><span style="color:var(--mute)">כל משבצת = שנייה</span></div>
+  <div class="timer" id="timer" aria-hidden="true"></div>
+  <form id="form" autocomplete="off">
+    <label for="inp" style="position:absolute;width:1px;height:1px;overflow:hidden">התשובה שלכם</label>
+    <input id="inp" type="text" placeholder="כתבו תשובה..." autocomplete="off" spellcheck="false" enterkeyhint="send">
+    <button class="pill" type="submit" style="min-height:54px;font-size:19px">הגשה</button>
+  </form>
+  <div id="fb" aria-live="polite"></div>
+  <div class="rows" id="found"></div>
+  <div class="play-foot">
+    <button class="link" id="b-done">סיימתי עם השאלה</button>
+    <span class="tiny" id="qfoot">תשובות זמניות</span>
+  </div>
+</section>
+
+<style>
+#s-sum .blob .in{padding:52px 120px 60px 40px}
+#s-sum h1,#s-end h1{margin:2px 0;font-size:44px;line-height:1;font-weight:900}
+.miss{position:absolute;top:34px;right:6px;width:96px;height:96px;--b:var(--sun);font-size:13px;z-index:1}
+.sum-list{margin:4px 0 22px}
+.sum-list .row{min-height:48px}
+.sum-list .row .w{font-size:20px}
+.sum-list .row .dot{width:38px;height:38px;font-size:14px}
+</style>
+<section id="s-sum" hidden>
+  <div class="blob">
+    <svg viewBox="0 0 380 230" preserveAspectRatio="none" aria-hidden="true"><path d="M64 30C130 2 250 14 320 30C384 44 392 120 370 170C346 224 262 236 190 218C126 202 70 232 34 186C-6 136 -2 58 64 30Z" fill="#1c49c9"/></svg>
+    <div class="in">
+      <div class="kick" id="snum"></div>
+      <h1 id="stitle"></h1>
+      <div style="font-weight:700;font-size:17px">נקודות בשאלה הזאת</div>
+    </div>
+    <div class="badge miss" id="smiss"></div>
+  </div>
+  <p class="tiny" id="sbasis" style="margin:-6px 0 12px" hidden></p>
+  <h2>התשובות שלך</h2>
+  <div class="rows sum-list" id="sfound"></div>
+  <h2>הכי נפוצות</h2>
+  <div class="rows sum-list" id="stop"></div>
+  <h2>אוצרות שפספסת</h2>
+  <div class="rows sum-list" id="srare"></div>
+  <button class="pill" id="b-next" style="width:100%"></button>
+</section>
+
+<style>
+#s-end .blob .in{padding:56px 52px 70px 40px}
+#etotal{font-size:clamp(72px,24vw,100px)!important;letter-spacing:-.02em}
+.rec{position:absolute;top:14px;left:0;width:100px;height:100px;--b:var(--sun);font-size:21px;font-weight:900;transform:rotate(-8deg);z-index:1}
+.bars{display:grid;gap:10px;margin:10px 0 18px}
+.bar{display:grid;grid-template-columns:minmax(0,8em) minmax(0,1fr) 2.8em;gap:10px;align-items:center;font-size:15px;font-weight:600}
+.bar i{display:block;height:16px;border:2px solid var(--ink);background:#fff}
+.bar i u{display:block;height:100%;background:var(--blue)}
+.bar b{text-align:end;font-variant-numeric:tabular-nums}
+.end-acts{display:flex;gap:16px;align-items:center}
+.end-acts .pill{flex:1}
+</style>
+<section id="s-end" hidden>
+  <div class="blob">
+    <svg viewBox="0 0 420 290" preserveAspectRatio="none" aria-hidden="true"><path d="M48 70C96 10 220 4 316 18C404 32 430 120 410 190C388 266 300 296 214 272C150 254 78 292 34 236C-8 182 6 120 48 70Z" fill="#1c49c9"/></svg>
+    <div class="in">
+      <div class="kick">סיימתם את הסיבוב</div>
+      <h1 id="etotal"></h1>
+      <div style="font-weight:800;font-size:22px">נקודות</div>
+      <div class="kick" id="eprev" style="margin-top:10px"></div>
+    </div>
+    <div class="badge rec" id="erec" hidden>שיא<br>חדש!</div>
+  </div>
+  <h2>כמה צברתם בכל שאלה</h2>
+  <div class="bars" id="ebars"></div>
+  <p class="hand" id="erare" style="color:var(--blue);margin:0 0 18px"></p>
+  <div class="end-acts">
+    <button class="pill" id="b-again">עוד סיבוב</button>
+    <button class="link" id="b-home">לפתיחה</button>
+  </div>
+</section>
+
+</main>
+
+<script>
+/* =====================================================================
+   השאלות. כאן מוסיפים ומשנים תוכן (הסבר מלא ב־CLAUDE.md, סעיף 8).
+   id  מזהה קבוע באנגלית, שונה בכל שאלה. לא משנים אותו אחרי שהמשחק באוויר,
+       כי הספירות במאגר נשמרות לפיו.
+   p   טקסט השאלה.
+   a   "תשובה|כינוי|כינוי:נקודות", מופרד בפסיקים. השם הראשון מוצג לשחקן
+       ונספר במאגר, אז גם אותו לא משנים אחרי שהמשחק באוויר (אפשר להוסיף כינויים).
+       הנקודות הן ההערכה שלך. המשחק משתמש בהן עד שיש מספיק שחקנים בשאלה.
+       תשובה בלי ":נקודות" מקבלת 50.
+   ===================================================================== */
+const SAMPLE_QUESTIONS=true; // true כל עוד חלק מהתשובות כלליות וזמניות
+const QUESTIONS=[
+ {id:"q-baa52a00",p:"משהו שתמיד שבור בבליך",a:"מזגן|המזגן:10,מקרן|המקרן:10,שירותים|השירותים:10,ברז|ברזייה|ברזיה:25,וויפיי|ווייפיי|אינטרנט|wifi:25,דלת:25,מעלית:50,חלון:50,תריס|תריסים:50,שעון:50,מחשב|מחשבים:50,מדפסת:50,רמקול:75,פעמון|צלצול:75,כיסא|כיסאות:75,מאוורר:75,מנעול:75,לוח חכם:75,מכונת שתייה|מכונה:100,מכונת צילום:100,ידית:100,מתקן מים:100"},
+ {id:"q-d10d469b",p:"משהו שאסור לעשות בבליך",a:"טלפון בשיעור|טלפון|פלאפון:10,לאחר|איחור:10,להבריז|הברזה:10,לעשן|עישון:25,לאכול בכיתה|לאכול בשיעור:25,להעתיק|העתקה:25,לצאת מבית הספר:25,מסטיק:50,לקלל|קללות:50,אוזניות|אוזניות בשיעור:50,לישון בשיעור:50,כפכפים:50,לרוץ במסדרון:75,כובע|כובע בכיתה:75,כדור במסדרון:75,לשבת על השולחן:75,לצאת בלי אישור:75,לטפס על הגדר:100,להיכנס לחדר המורים:100,לשרבט על השולחן:100"},
+ {id:"q-abd94a4b",p:"סיבה לביטול שיעור",a:"מורה חולה|המורה חולה|מחלה:10,טיול|טיול שנתי:10,טקס:10,מבחן:25,השתלמות|השתלמות מורים:25,ישיבת צוות|ישיבה:25,שביתה:25,מילואים|מורה במילואים:50,יום ספורט:50,חזרות|חזרות לטקס:50,אסיפה|אסיפת שכבה:50,הרצאה:50,בגרות:50,חג:50,הצגה:75,תרגיל|תרגיל רעידת אדמה|תרגיל אש:75,פעילות שכבה|פעילות:75,הפסקת חשמל:100,הצפה:100,מורה תקוע בפקק|פקק:100"},
+ {id:"q-4e3d1461",p:"מקום בבית הספר",a:"כיתה:10,חצר:10,שירותים:25,ספרייה|ספריה:25,מזכירות:25,חדר מורים:25,אולם ספורט:25,מגרש:25,מעבדה:50,אודיטוריום:50,חדר מחשבים:50,חדר יועצת:50,חדר מנהלת|חדר מנהל:50,מנש:50,חנייה|חניה:75,מקלט:75,מרפאה:75,גג:100,מחסן:100,חדר אב בית:100"},
+ {id:"q-c11cf4c9",p:"מקום לשבת בהפסקה",a:"חצר|בחצר:10,ספסל|ספסלים:10,כיתה|בכיתה:10,מדרגות|על המדרגות:25,ספרייה|ספריה:25,דשא:25,מנש|ליד המנש:25,מגרש:50,מסדרון:50,שולחנות בחוץ|שולחנות:50,צל:50,אודיטוריום:75,רצפה|על הרצפה:75,ליד השער:75,אולם ספורט:75,חדר מחשבים:100,גג:100,מקלט:100"},
+ {id:"q-a1b7e181",p:"משהו שיש בחדר המורים",a:"קפה:10,מורים:10,מחשבים|מחשב:25,מכונת קפה:25,מדפסת:25,עוגיות:25,מקרר:25,מיקרוגל:50,שולחן גדול|שולחן:50,ספות|ספה:50,תאים|תאי מורים:50,לוח מודעות:50,קומקום:50,תה:50,מכונת צילום:75,ממתקים:75,פירות:75,עיתונים:100,פרחים:100,מבחנים לבדיקה:100"},
+ {id:"q-5cffc29f",p:"משהו שתלוי על הקירות בבית הספר",a:"לוח מודעות:10,שעון:10,תמונות:25,ציורים:25,שלטים:25,דגל:25,מטף:50,מערכת שעות:50,פוסטרים:50,מפה:50,תעודות הצטיינות|תעודות:75,ציטוטים:75,תמונות של מחזורים|מחזורים:75,לוח שנה:75,מראה:100,תמונת נשיא|תמונה של הנשיא:100,מצלמת אבטחה|מצלמה:100"},
+ {id:"q-47839b9f",p:"משהו שמתלוננים עליו בבליך",a:"שיעורי בית:10,מבחנים:10,חום|מזגן:10,שירותים:25,הפסקות קצרות|הפסקות:25,וויפיי|אינטרנט:25,מערכת שעות:25,בגרויות:50,ציונים:50,תיקים כבדים:50,שעה אפס:50,התור במנש|תור:50,משוב:75,חנייה|חניה:75,תלבושת:75,אוכל:75,מדרגות:100,הפעמון:100"},
+ {id:"q-f4de2937",p:"משהו שכולם מחכים לו בשנה",a:"חופש גדול|החופש הגדול:10,טיול שנתי:10,סוף השנה:10,חופש חנוכה|חנוכה:25,פורים|מסיבת פורים:25,חופש פסח|פסח:25,מסיבת סיום:25,יום ספורט:50,סוף המבחנים:50,תעודות|תעודה:50,ביטול שיעורים:50,יום כיף:50,שבוע גיבוש|גיבוש:75,הצגה:75,ט\"ו בשבט:100,יום המעשים הטובים:100"},
+ {id:"q-0f84f233",p:"משהו שעושים בהפסקה הגדולה",a:"אוכלים|לאכול:10,טלפון|בטלפון:10,מדברים|לדבר:10,כדורגל:25,הולכים למנש|מנש:25,שירותים:25,משחקים:25,כדורסל:50,ספרייה:50,לומדים למבחן:50,מעתיקים שיעורי בית:50,ישנים:50,פינג פונג:75,קלפים:75,הולכים לכיתה אחרת:75,רצים:75,שחמט:100,מנגנים:100,מציירים:100"},
+ {id:"q-46c466b1",p:"תירוץ לאיחור שמורים בבליך כבר שמעו",a:"פקק|פקקים:10,אוטובוס|האוטובוס:10,נרדמתי:10,השעון המעורר|שעון מעורר:25,שירותים:25,אבא שלי|אמא שלי:25,רופא:50,יועצת:50,אחות|האחות:50,אח קטן|אחי הקטן:50,גשם:50,חנייה|חניה:75,פנצ'ר:75,שכחתי את התיק:75,תור לרופא שיניים|רופא שיניים:75,הכלב|כלב:75,מעלית:100,רכבת:100,נפל לי הטלפון:100"},
+ {id:"q-824e3c61",p:"משהו שמופיע במשוב",a:"ציונים|ציון:10,חיסורים|חיסור:10,איחורים|איחור:10,מערכת שעות:25,הודעות|הודעה:25,שיעורי בית:25,מבחנים|מבחן:25,הערות|הערה:50,ביטולים|ביטול שיעור:50,תעודה:50,ממוצע:50,אירועים:50,הצטיינות:75,הערת משמעת:75,שינויים במערכת|שינויים:75,ציון שנתי:75,הודעה מהמחנך:100,אישורים:100,מטלות:100"},
+ {id:"q-b75a1407",p:"משהו שקשור לתלבושת בבליך",a:"חולצה עם סמל|סמל:10,תלבושת אחידה:10,חולצה לבנה:25,סווטשירט:25,קפוצ'ון:25,ג'ינס:25,כפכפים:50,מכנסיים קצרים:50,נעלי ספורט|נעליים:50,הערה על תלבושת|הערה:50,כובע:75,טייץ:75,גופייה:75,צבע של החולצה:75,חולצה של טיול:100,חולצת מחזור:100"},
+ {id:"q-bed5b6c9",p:"משהו שקונים במנש",a:"ברד|ברד קטן:10,צ'יפס|צ'יפס גדול:10,טוסט:10,עוגייה|עוגייה חצי חצי:25,פיתה|חצי פיתה|חצי פיתה סלטים:25,שוקו:25,מים|בקבוק מים:25,קומבו|הקומבו:50,במבה:50,ביסלי:50,סנדוויץ'|כריך:50,שוקולד:50,קולה:50,ופל:75,בורקס:75,ארטיק:75,קפה:75,מסטיק:100,פופקורן:100"},
+ {id:"q-2a1361cb",p:"משהו שאוכלים בהפסקה",a:"סנדוויץ'|כריך:10,פיתה:10,פירות|פרי:10,ירקות:25,במבה:25,ביסלי:25,טוסט:25,עוגייה|עוגיות:25,יוגורט:50,שוקולד:50,תפוח:50,בננה:50,פסטה:75,אורז:75,סלט:75,קרקרים:75,שניצל:100,ביצה קשה|ביצה:100,חטיף אנרגיה:100"},
+ {id:"q-e2d41a69",p:"אירוע או טקס שנתי",a:"טקס יום הזיכרון|יום הזיכרון:10,טקס יום השואה|יום השואה:10,מסיבת פורים|פורים:10,יום העצמאות:25,טקס סיום|מסיבת סיום:25,יום ספורט:25,טקס רבין|יום רבין:25,טקס פתיחת השנה|פתיחת שנה:50,חנוכה|מסיבת חנוכה:50,ט\"ו בשבט:50,יום המעשים הטובים:75,ערב הורים|אסיפת הורים:75,טיול שנתי:75,יום ירושלים:75,הדלקת נרות:100,יום המורה:100,יום האישה:100"},
+ {id:"q-e9c9afdd",p:"משהו שעושים ביום ספורט או ביום כיף",a:"כדורגל:10,ריצה|ריצות:10,כדורסל:10,משיכת חבל:25,שליחים|מרוץ שליחים:25,כדורעף:25,מתנפחים:50,מים|מלחמת מים:50,פינג פונג:50,קפיצה לרוחק:50,מוזיקה:50,דודג'בול|מחניים:75,אוכל:75,פיקניק:75,טורניר:75,שק|מרוץ שקים:100,ריקודים:100,קרטינג:100"},
+ {id:"q-7f718f54",p:"משהו שקורה במסיבת סוף שנה",a:"ריקודים|רוקדים:10,מוזיקה:10,די ג'יי|דיג'יי|dj:25,אוכל:25,תמונות|מצלמים:25,נאומים|נאום:50,סרטון|סרטון סיכום:50,הופעה:50,פרסים|הצטיינות:50,בכי|בוכים:75,כיבוד:75,מסכה:100,זיקוקים:100,קריוקי:100"},
+ {id:"q-c91dc0f7",p:"משפט שמורה בבליך תמיד אומר",a:"שקט:10,הפעמון בשבילי:10,זה יופיע במבחן|זה למבחן:10,תוציאו דף:25,איפה שיעורי הבית:25,תכבו את הטלפונים:25,אני מחכה:25,מי שמדבר יוצא החוצה:50,תפתחו ספרים:50,זה לא גן ילדים:50,אנחנו מתעכבים בגללכם:75,אני אתקשר להורים:75,שבו במקומות:75,עוד דקה ואתם יוצאים להפסקה:100,למה אתם צוחקים:100"},
+ {id:"q-f2d4feea",p:"משהו שאומרים ברמקול של בית הספר",a:"הודעה:10,הפסקה:25,טקס:25,צפירה:25,תרגיל:25,תלמידי שכבה:25,להתאסף|התכנסות:50,בדיקה:50,נא לפנות את החצר:50,מישהו מתבקש למזכירות|למזכירות:50,צלצול:75,שיר:75,מזל טוב:100,אבידות:100"}
+];
+/* מחכות לתשובות מבליך, ולכן עוד לא במשחק (ממלאים ב־content/questions.md ומריצים את tools/md-to-questions.js):
+   - מקום ליד בית הספר שהולכים אליו
+   - שם של בניין או של אגף
+   - קו אוטובוס או תחנה שמגיעים בהם לבליך
+   - מקום לקנות אוכל ליד בית הספר
+   - משהו שתמיד נגמר במנש
+   - מגמה
+   - מקצוע בגרות שאפשר לעשות בבליך
+   - נבחרת או חוג של בית הספר
+   - תחרות או אולימפיאדה שבליך משתתף בה
+   - פעילות אחרי הלימודים
+   - פעילות של מועצת התלמידים
+   - הצגה, מופע או להקה של בית הספר
+   - יעד של טיול שנתי
+   - משלחת או פרויקט מיוחד של בליך
+   - ביטוי שרק תלמידי בליך מכירים
+   - מורה להיסטוריה
+   - מורה למתמטיקה
+   - מורה לאנגלית
+   - מורה לספורט
+   - מורה לספרות
+   - מורה לתנ"ך
+   - מורה ללשון
+   - מורה לאזרחות
+   - מורה לביולוגיה
+   - מורה לפיזיקה
+   - מורה לכימיה
+   - מורה למדעי המחשב
+   - מורה לערבית
+   - מחנך או מחנכת
+   - רכז או רכזת שכבה
+   - מישהו מהנהלת בית הספר
+   - מישהו מהצוות שהוא לא מורה
+   - מורה שכולם מכירים, גם מי שלא למד אצלו
+   - בוגר מפורסם של בליך
+*/
+
+/* =====================================================================
+   המאגר המשותף (Supabase). כל עוד השדות ריקים, המשחק עובד בלי מאגר
+   והנקודות הן ההערכה שבשאלות. הוראות חיבור: CLAUDE.md, סעיף 12.
+   המפתח הזה ציבורי בכוונה: הוא מאפשר רק לשמור משחק ולקרוא ספירות.
+   ===================================================================== */
+const STORE={
+  url:"",        // Project URL, למשל https://abcdefgh.supabase.co
+  key:"",        // Publishable key (sb_publishable_...) או anon public key
+  minPlayers:10  // מכמה שחקנים שונים בשאלה הנקודות נקבעות לפי השחקנים
+};
+</script>
+
+<script>
+{
+/* ---------- rarity tiers: the Mnash menu ---------- */
+const TIERS={
+  10:{n:"ברד קטן",d:"נפוץ",b:"#dce6fb"},
+  25:{n:"צ'יפס גדול",d:"מלכודת",b:"#b9cdf8"},
+  50:{n:"עוגייה חצי חצי",d:"נדיר",b:"#8fb2f5"},
+  75:{n:"חצי פיתה סלטים",d:"נדיר במיוחד",b:"#1c49c9",c:"#fff"},
+  100:{n:"הקומבו מנש",d:"אחד למיליון",b:"#ffe94d"}
+};
+const LV=[10,25,50,75,100];
+/* share of players who gave the answer -> points (CLAUDE.md section 6) */
+const tierOf=pct=>pct>=.4?10:pct>=.2?25:pct>=.08?50:pct>=.02?75:100;
+
+const QS=QUESTIONS;
+const R=Math.min(7,QS.length),T=25;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>s.normalize("NFC").replace(/[\u0591-\u05C7]/g,"").toLowerCase().replace(/[\s\-'"׳״`.,!?_]/g,"").replace(/ך/g,"כ").replace(/ם/g,"מ").replace(/ן/g,"נ").replace(/ף/g,"פ").replace(/ץ/g,"צ");
+const ids=new Set();
+QS.forEach(q=>{
+  if(!q.id||ids.has(q.id))console.warn("שאלה בלי id או עם id כפול:",q.id,q.p);ids.add(q.id);
+  q.list=[];q.map=new Map();
+  q.a.split(",").forEach(e=>{e=e.trim();if(!e)return;const i=e.lastIndexOf(":"),hasV=i>0&&/^\s*\d+\s*$/.test(e.slice(i+1));
+    const names=(hasV?e.slice(0,i):e).split("|").map(s=>s.trim()).filter(Boolean),v0=hasV?+e.slice(i+1):50,v=TIERS[v0]?v0:50;
+    if(!names.length)return;const it={w:names[0],v};q.list.push(it);
+    names.forEach(n=>{const k=norm(n);if(k&&!q.map.has(k))q.map.set(k,it)})});
+});
+const lev=(a,b)=>{const d=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return d[b.length]};
+function lookup(q,s){const k=norm(s);if(!k)return null;let it=q.map.get(k);if(!it&&/^[הו]/.test(k))it=q.map.get(k.slice(1));if(!it&&k.length>=6)for(const[kk,v]of q.map)if(kk[0]===k[0]&&Math.abs(kk.length-k.length)<=1&&lev(kk,k)<=1){it=v;break}return it}
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---------- shared store: Supabase RPC over plain fetch ---------- */
+const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const DB={on:!!(STORE.url&&STORE.key),base:String(STORE.url).trim().replace(/\/+$/,"")};
+async function rpc(fn,body,ms){
+  const h={"Content-Type":"application/json",apikey:STORE.key};
+  if(/^eyJ/.test(STORE.key))h.Authorization="Bearer "+STORE.key; // legacy anon key is a JWT
+  const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),ms||5000);
+  try{const r=await fetch(`${DB.base}/rest/v1/rpc/${fn}`,{method:"POST",headers:h,body:JSON.stringify(body),signal:ctl.signal,keepalive:fn==="record_play"});
+    if(!r.ok){const err=new Error(`${fn}: ${r.status}`);err.status=r.status;throw err}
+    const txt=await r.text();return txt?JSON.parse(txt):null}
+  finally{clearTimeout(t)}
+}
+const uuid=()=>crypto.randomUUID?crypto.randomUUID():"10000000-1000-4000-8000-100000000000".replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));
+const PLAYER=LS.get("blich-player")||(()=>{const id=uuid();LS.set("blich-player",id);return id})();
+
+/* counts: {questionId:{n:players, a:{answer:players}}}, cached so a later offline visit still uses them */
+let COUNTS={};try{COUNTS=JSON.parse(LS.get("blich-counts"))||{}}catch(e){}
+async function refreshCounts(){
+  if(!DB.on)return;
+  try{const rows=await rpc("answer_counts",{p_questions:QS.map(q=>q.id)});const c={};
+    (rows||[]).forEach(r=>{const o=c[r.question_id]||(c[r.question_id]={n:0,a:{}});if(r.answer==="")o.n=+r.players;else o.a[r.answer]=+r.players});
+    COUNTS=c;LS.set("blich-counts",JSON.stringify(c));note()}
+  catch(e){console.warn("לא הצלחתי לקרוא ספירות מהמאגר",e)}
+}
+/* finished questions wait in a small local queue until the store accepts them */
+const readQ=()=>{try{return JSON.parse(LS.get("blich-queue"))||[]}catch(e){return[]}};
+const writeQ=a=>LS.set("blich-queue",JSON.stringify(a.slice(-50)));
+let flushing=false;
+async function flush(){
+  if(!DB.on||flushing)return;flushing=true;
+  try{for(let q=readQ();q.length;q=readQ()){
+    try{await rpc("record_play",q[0])}
+    catch(e){if(!(e.status>=400&&e.status<500&&e.status!==408&&e.status!==429))throw e;console.warn("המאגר דחה משחק, מדלג עליו",e)}
+    const rest=readQ();rest.shift();writeQ(rest)}}
+  catch(e){console.warn("שמירה במאגר נכשלה, אנסה שוב אחר כך",e)}
+  finally{flushing=false}
+}
+function record(qid,answers,misses){
+  if(!DB.on)return;const q=readQ();
+  q.push({p_question:qid,p_player:PLAYER,p_answers:answers,p_misses:misses.slice(0,30)});writeQ(q);flush();
+}
+/* points for every answer of a question: by real players once there are enough, otherwise the hand-set guess */
+function scoring(q){
+  const c=COUNTS[q.id],n=c?c.n:0,live=DB.on&&n>=STORE.minPlayers,m=new Map();
+  q.list.forEach(it=>{if(live){const pct=(c.a[it.w]||0)/n;m.set(it,{v:tierOf(pct),pct})}else m.set(it,{v:it.v,pct:null})});
+  return{live,n,m};
+}
+const pctTxt=p=>p===0?"אף אחד עוד לא כתב":p<.01?"פחות מ־1% כתבו":`${Math.round(p*100)}% כתבו`;
+
+const dot=v=>`<span class="dot" style="--b:${TIERS[v].b};--c:${TIERS[v].c||"#10225e"}">${v}</span>`;
+const row=(it,s,cls)=>`<div class="row ${cls||""}"><span class="w">${esc(it.w)}</span><small>${TIERS[s.v].n}<br>${s.pct==null?TIERS[s.v].d:pctTxt(s.pct)}</small>${dot(s.v)}</div>`;
+
+/* ---------- state ---------- */
+let S={best:0,run:null},cur=null,timer=0;
+function load(){S.best=+LS.get("blich-best")||0}
+function save(){LS.set("blich-best",S.best)}
+function show(id){["s-start","s-play","s-sum","s-end"].forEach(s=>$(s).hidden=s!==id);scrollTo(0,0)}
+$("timer").innerHTML="<i></i>".repeat(T);
+const cells=[...$("timer").children];
+$("tiers").innerHTML=LV.slice().reverse().map(v=>`<div>${dot(v)}<span><b>${TIERS[v].n}</b> (${TIERS[v].d})</span></div>`).join("");
+$("qfoot").hidden=!SAMPLE_QUESTIONS;
+function note(){
+  const sample=SAMPLE_QUESTIONS?"התשובות כרגע כלליות וזמניות, והתשובות האמיתיות של בליך ייכנסו בהמשך. ":"";
+  $("note").textContent=DB.on
+    ?`${sample}הנקודות נקבעות לפי כמה שחקנים כתבו כל תשובה. בשאלה שעוד אין בה ${STORE.minPlayers} שחקנים, הנקודות הן הערכה.`
+    :`${sample}בגרסה הזאת עוד אין מאגר משותף, אז הנדירות של כל תשובה היא הערכה.`;
+}
+
+function home(){$("best").textContent=S.best;$("b-cont").hidden=!(S.run&&S.run.r<R);note();show("s-start")}
+function startRun(){refreshCounts();S.run={ids:shuffle([...QS.keys()]).slice(0,R),r:0,score:0,rounds:[]};startRound()}
+function startRound(){
+  const q=QS[S.run.ids[S.run.r]];
+  cur={q,sc:scoring(q),found:[],miss:[],end:performance.now()+T*1000,last:-1};
+  $("qnum").textContent=`שאלה ${S.run.r+1} מתוך ${R}: תנו כמה שיותר`;
+  $("prompt").textContent=q.p;$("score").textContent=S.run.score;
+  $("found").innerHTML="";$("fb").textContent="";$("fb").className="";$("inp").value="";
+  show("s-play");$("inp").focus();clearInterval(timer);timer=setInterval(tick,100);tick();
+}
+function tick(){
+  if(!cur)return;const left=Math.max(0,(cur.end-performance.now())/1000),n=Math.ceil(left);
+  if(n!==cur.last){cur.last=n;cells.forEach((c,i)=>c.className=i<n?"on":"");$("timer").classList.toggle("low",n<=5);$("secs").textContent=n===1?"נשארה שנייה אחת":`נשארו ${n} שניות`}
+  if(left<=0)endRound();
+}
+function fb(html,bad){const e=$("fb");e.innerHTML=html;e.className=bad?"bad":"";if(bad){const i=$("inp");i.classList.remove("shake");void i.offsetWidth;i.classList.add("shake")}}
+function submit(){
+  if(!cur)return;const v=$("inp").value.trim();if(!v)return;$("inp").value="";
+  const it=lookup(cur.q,v);
+  if(!it){const k=norm(v);if(k&&cur.miss.length<30&&!cur.miss.some(m=>norm(m)===k))cur.miss.push(v.slice(0,40));fb(`״${esc(v)}״ לא ברשימה. נסו משהו אחר`,true);return}
+  if(cur.found.includes(it)){fb(`״${esc(it.w)}״ כבר כתבתם`,true);return}
+  const s=cur.sc.m.get(it);
+  cur.found.push(it);S.run.score+=s.v;$("score").textContent=S.run.score;
+  const t=TIERS[s.v];
+  fb(`<span class="stamp" style="--b:${t.b};--c:${t.c||"#10225e"}"><b>${s.v}</b>${t.n}!</span><span>${s.pct==null?t.d:pctTxt(s.pct)}</span>`);
+  $("found").insertAdjacentHTML("afterbegin",row(it,s,"new"));
+}
+function endRound(){
+  clearInterval(timer);if(!cur)return;const {q,sc,found,miss}=cur;cur=null;
+  const pts=it=>sc.m.get(it).v,r=it=>row(it,sc.m.get(it));
+  const got=found.reduce((s,x)=>s+pts(x),0);
+  record(q.id,found.map(x=>x.w),miss);
+  S.run.rounds.push({i:QS.indexOf(q),f:found.map(x=>x.w),m:got,rare:found.filter(x=>pts(x)>=75).length});S.run.r++;
+  $("snum").textContent=`שאלה ${S.run.r} מתוך ${R}: ${q.p}`;
+  $("stitle").textContent=`צברתם ${got}`;
+  const missed=q.list.filter(x=>!found.includes(x));
+  $("smiss").innerHTML=`עוד ${missed.length}<br>תשובות<br>שלא מצאתם`;
+  $("sbasis").textContent=sc.live?`הנקודות בשאלה הזאת לפי ${sc.n} שחקנים`:DB.on?`בשאלה הזאת שיחקו עד עכשיו ${sc.n} מתוך ${STORE.minPlayers} שחקנים, אז הנקודות הן הערכה`:"";
+  $("sbasis").hidden=!$("sbasis").textContent;
+  $("sfound").innerHTML=found.length?found.slice().sort((a,b)=>pts(b)-pts(a)).map(r).join(""):`<p class="hand" style="margin:6px 0">לא נמצאו תשובות הפעם. בשאלה הבאה נסו גם את הדברים הכי פשוטים.</p>`;
+  const top=sc.live?q.list.filter(x=>sc.m.get(x).pct>0).sort((a,b)=>sc.m.get(b).pct-sc.m.get(a).pct).slice(0,3):q.list.filter(x=>pts(x)===10).slice(0,3);
+  $("stop").innerHTML=top.map(r).join("")||`<p class="hand" style="margin:6px 0">עוד אין תשובות נפוצות בשאלה הזאת.</p>`;
+  $("srare").innerHTML=shuffle(missed.filter(x=>pts(x)===100)).slice(0,3).map(r).join("")||`<p class="hand" style="margin:6px 0">מצאתם את כל הקומבואים. כל הכבוד!</p>`;
+  $("b-next").textContent=S.run.r<R?"לשאלה הבאה":"לתוצאה הסופית";
+  show("s-sum");$("b-next").focus({preventScroll:true});
+}
+function next(){S.run.r<R?startRound():endRun()}
+function endRun(){
+  const run=S.run,total=run.score,prev=S.best,rec=total>prev&&total>0;
+  if(rec){S.best=total;save()}
+  $("etotal").textContent=total.toLocaleString("he-IL");
+  $("erec").hidden=!rec;
+  $("eprev").textContent=rec&&prev?`השיא הקודם שלך: ${prev.toLocaleString("he-IL")}`:rec?"זה השיא הראשון שלך":`השיא שלך: ${S.best.toLocaleString("he-IL")}`;
+  const mx=Math.max(1,...run.rounds.map(r=>r.m));
+  $("ebars").innerHTML=run.rounds.map(r=>`<div class="bar"><span>${esc((QS[r.i]||{p:""}).p)}</span><i><u style="width:${r.m/mx*100}%"></u></i><b>${r.m}</b></div>`).join("");
+  const rare=run.rounds.reduce((s,r)=>s+r.rare,0);
+  $("erare").textContent=rare?`מצאתם ${rare} תשובות ברמת חצי פיתה סלטים ומעלה`:"בסיבוב הבא נסו לחשוב על תשובות שאף אחד לא יגיד";
+  S.run=null;show("s-end");$("b-again").focus({preventScroll:true});
+}
+
+$("form").addEventListener("submit",e=>{e.preventDefault();submit()});
+$("b-start").addEventListener("click",startRun);
+$("b-cont").addEventListener("click",startRound);
+$("b-done").addEventListener("click",endRound);
+$("b-next").addEventListener("click",next);
+$("b-again").addEventListener("click",startRun);
+$("b-home").addEventListener("click",home);
+addEventListener("online",flush);
+
+function start(d){load();if(d&&d.best>S.best)S.best=d.best;if(d&&d.run&&d.run.r<R&&d.run.ids.every(i=>QS[i]))S.run=d.run;home();refreshCounts();flush()}
+window.claude?.hot?.snapshot(()=>({best:S.best,run:S.run}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

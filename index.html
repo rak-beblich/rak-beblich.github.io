@@ -411,7 +411,9 @@ function scoring(q){
 const dot=v=>`<span class="dot" style="--b:${TIERS[v].b};--c:${TIERS[v].c||"#10225e"}">${v}</span>`;
 /* how rare it is overall: "25% מכל השחקנים" once there are enough players, otherwise the tier's description */
 const cntTxt=s=>s.pct==null?TIERS[s.v].d:s.pct===0?"אף אחד עוד לא ענה את זה":s.pct<.01?"פחות מ־1% מכל השחקנים":`${Math.round(s.pct*100)}% מכל השחקנים`;
-const row=(it,s,cls)=>`<div class="row ${cls||""}"><span class="w">${esc(it.w)}</span><small>${TIERS[s.v].n}<br>${cntTxt(s)}</small>${dot(s.v)}</div>`;
+// השם של הרמה תמיד יחד עם הנקודות שלה, למשל "ברד קטן +10"
+const tierTxt=v=>`${TIERS[v].n} +${v}`;
+const row=(it,s,cls)=>`<div class="row ${cls||""}"><span class="w">${esc(it.w)}</span><small><b>${tierTxt(s.v)}</b><br>${cntTxt(s)}</small>${dot(s.v)}</div>`;
 
 /* ---------- state ---------- */
 let S={best:0,run:null},cur=null,timer=0;
@@ -420,7 +422,7 @@ function save(){LS.set("blich-best",S.best)}
 function show(id){["s-start","s-play","s-sum","s-end"].forEach(s=>$(s).hidden=s!==id);scrollTo(0,0)}
 $("timer").innerHTML="<i></i>".repeat(T);
 const cells=[...$("timer").children];
-$("tiers").innerHTML=LV.slice().reverse().map(v=>`<div>${dot(v)}<span><b>${TIERS[v].n}</b> (${TIERS[v].d})</span></div>`).join("");
+$("tiers").innerHTML=LV.slice().reverse().map(v=>`<div>${dot(v)}<span><b>${tierTxt(v)}</b> (${TIERS[v].d})</span></div>`).join("");
 $("qfoot").hidden=!SAMPLE_QUESTIONS;
 function note(){
   const sample=SAMPLE_QUESTIONS?"התשובות כרגע כלליות וזמניות, והתשובות האמיתיות של בליך ייכנסו בהמשך. ":"";
@@ -464,7 +466,7 @@ function endRound(){
   $("snum").textContent=`שאלה ${S.run.r} מתוך ${R}: ${q.p}`;
   $("stitle").textContent=`צברתם ${got}`;
   showToday(q,found[0]);
-  $("smiss").innerHTML=found.length?`${TIERS[pts(found[0])].n}`:"0<br>נקודות";
+  $("smiss").innerHTML=found.length?`${TIERS[pts(found[0])].n}<br>+${pts(found[0])}`:"0<br>נקודות";
   $("sbasis").textContent=sc.live?`הנקודות בשאלה הזאת לפי ${sc.n} שחקנים שענו לפניכם`:!DB.on?"":sc.n?`בשאלה הזאת ענו לפניכם ${sc.n} ${sc.n===1?"שחקן":"שחקנים"}. עד ${STORE.minPlayers} שחקנים הנקודות הן הערכה`:`אתם מהשחקנים הראשונים בשאלה הזאת, אז הנקודות הן הערכה`;
   $("sbasis").hidden=!$("sbasis").textContent;
   $("sfound").innerHTML=found.length?found.map(r).join(""):`<p class="hand" style="margin:6px 0">לא הייתה תשובה מהרשימה הפעם, אז 0 נקודות.</p>`;

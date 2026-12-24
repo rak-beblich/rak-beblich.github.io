@@ -423,7 +423,8 @@ const dot=v=>`<span class="dot" style="--b:${TIERS[v].b};--c:${TIERS[v].c||"#102
 /* how rare it is overall: "25% מכל השחקנים" once there are enough players, otherwise the tier's description */
 const cntTxt=s=>s.pct==null?TIERS[s.v].d:s.pct===0?"אף אחד עוד לא ענה את זה":s.pct<.01?"פחות מ־1% מכל השחקנים":`${Math.round(s.pct*100)}% מכל השחקנים`;
 // השם של הרמה תמיד יחד עם הנקודות שלה, למשל "ברד קטן +10"
-const tierTxt=v=>`${TIERS[v].n} +${v}`;
+const pl=v=>`<bdi dir="ltr">+${v}</bdi>`; // כדי שהפלוס יופיע לפני המספר גם בעברית
+const tierTxt=v=>`${TIERS[v].n} ${pl(v)}`;
 const row=(it,s,cls)=>`<div class="row ${cls||""}"><span class="w">${esc(it.w)}</span><small><b>${tierTxt(s.v)}</b><br>${cntTxt(s)}</small>${ico(s.v)}${dot(s.v)}</div>`;
 
 /* ---------- state ---------- */
@@ -477,7 +478,7 @@ function endRound(){
   $("snum").textContent=`שאלה ${S.run.r} מתוך ${R}: ${q.p}`;
   $("stitle").textContent=`צברתם ${got}`;
   showToday(q,found[0]);
-  $("smiss").innerHTML=found.length?`${ico(pts(found[0]))}${TIERS[pts(found[0])].n}<br>+${pts(found[0])}`:"0<br>נקודות";
+  $("smiss").innerHTML=found.length?`${ico(pts(found[0]))}${TIERS[pts(found[0])].n}<br>${pl(pts(found[0]))}`:"0<br>נקודות";
   $("sbasis").textContent=sc.live?`הנקודות בשאלה הזאת לפי ${sc.n} שחקנים שענו לפניכם`:!DB.on?"":sc.n?`בשאלה הזאת ענו לפניכם ${sc.n} ${sc.n===1?"שחקן":"שחקנים"}. עד ${STORE.minPlayers} שחקנים הנקודות הן הערכה`:`אתם מהשחקנים הראשונים בשאלה הזאת, אז הנקודות הן הערכה`;
   $("sbasis").hidden=!$("sbasis").textContent;
   $("sfound").innerHTML=found.length?found.map(r).join(""):`<p class="hand" style="margin:6px 0">לא הייתה תשובה מהרשימה הפעם, אז 0 נקודות.</p>`;

@@ -169,7 +169,9 @@ form{display:flex;gap:10px;align-items:flex-end;margin:0}
 <style>
 #s-sum .blob .in{padding:52px 120px 60px 40px}
 #s-sum h1,#s-end h1{margin:2px 0;font-size:44px;line-height:1;font-weight:900}
-.miss{position:absolute;top:34px;right:6px;width:96px;height:96px;--b:var(--sun);font-size:13px;z-index:1}
+.miss{position:absolute;top:26px;right:4px;width:108px;height:108px;--b:var(--sun);font-size:12px;z-index:1}
+.ico{display:inline-flex;flex:none;width:34px;height:34px}.ico svg{width:100%;height:100%}
+.miss .ico{width:36px;height:36px;margin-bottom:1px}
 .sum-list{margin:4px 0 22px}
 .sum-list .row{min-height:48px}
 .sum-list .row .w{font-size:20px}
@@ -318,6 +320,15 @@ const TIERS={
   100:{n:"הקומבו מנש",d:"אחד למיליון",b:"#ffe94d"}
 };
 const LV=[10,25,50,75,100];
+/* ציור קטן לכל רמה (מצויר כאן, SVG): כוס ברד, צ'יפס גדול, עוגייה חצי חצי, חצי פיתה סלטים, הקומבו מנש */
+const ICONS={
+  10:"<svg viewBox=\"0 0 40 40\" aria-hidden=\"true\"><path d=\"M27 13l4-10\" stroke=\"#10225e\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><path d=\"M11 15h18l-2.6 20a2 2 0 0 1-2 1.8h-8.8a2 2 0 0 1-2-1.8z\" fill=\"#eaf2ff\" stroke=\"#10225e\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M12.3 22h15.4l-1.6 12.5h-12.2z\" fill=\"#ff4f73\"/><path d=\"M9.5 15.5c0-7 21-7 21 0z\" fill=\"#ff4f73\" stroke=\"#10225e\" stroke-width=\"2\" stroke-linejoin=\"round\"/><circle cx=\"16\" cy=\"11.5\" r=\"1.3\" fill=\"#fff\"/></svg>",
+  25:"<svg viewBox=\"0 0 40 40\" aria-hidden=\"true\"><g fill=\"#ffd23f\" stroke=\"#10225e\" stroke-width=\"1.4\"><rect x=\"10.5\" y=\"6\" width=\"4\" height=\"17\" rx=\"1\" transform=\"rotate(-10 12.5 14)\"/><rect x=\"15.5\" y=\"3\" width=\"4\" height=\"19\" rx=\"1\"/><rect x=\"20.5\" y=\"4.5\" width=\"4\" height=\"18\" rx=\"1\" transform=\"rotate(6 22.5 13)\"/><rect x=\"25.5\" y=\"7\" width=\"4\" height=\"16\" rx=\"1\" transform=\"rotate(14 27.5 15)\"/></g><path d=\"M7.5 17h25l-3.5 19h-18z\" fill=\"#e63946\" stroke=\"#10225e\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M14 24c2 2.5 10 2.5 12 0\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg>",
+  50:"<svg viewBox=\"0 0 40 40\" aria-hidden=\"true\"><path d=\"M20 5a15 15 0 0 0 0 30z\" fill=\"#6b3e26\"/><path d=\"M20 5a15 15 0 0 1 0 30z\" fill=\"#f2d39b\"/><circle cx=\"20\" cy=\"20\" r=\"15\" fill=\"none\" stroke=\"#10225e\" stroke-width=\"2\"/><path d=\"M20 5v30\" stroke=\"#10225e\" stroke-width=\"1.2\" stroke-dasharray=\"2 2\"/><g fill=\"#f2d39b\"><circle cx=\"13\" cy=\"14\" r=\"1.8\"/><circle cx=\"11.5\" cy=\"23\" r=\"1.6\"/><circle cx=\"15.5\" cy=\"29\" r=\"1.6\"/></g><g fill=\"#6b3e26\"><circle cx=\"26.5\" cy=\"13\" r=\"1.8\"/><circle cx=\"28.5\" cy=\"22\" r=\"1.6\"/><circle cx=\"24.5\" cy=\"28.5\" r=\"1.6\"/></g></svg>",
+  75:"<svg viewBox=\"0 0 40 40\" aria-hidden=\"true\"><circle cx=\"11.5\" cy=\"17\" r=\"4\" fill=\"#43a047\"/><circle cx=\"18.5\" cy=\"15\" r=\"4\" fill=\"#e63946\"/><circle cx=\"25.5\" cy=\"16\" r=\"4\" fill=\"#43a047\"/><circle cx=\"15\" cy=\"12.5\" r=\"2.6\" fill=\"#ffd23f\"/><circle cx=\"23\" cy=\"11.5\" r=\"2.6\" fill=\"#ffd23f\"/><circle cx=\"29\" cy=\"17.5\" r=\"2.6\" fill=\"#e63946\"/><path d=\"M5.5 19h29c0 9.5-6.5 16-14.5 16S5.5 28.5 5.5 19z\" fill=\"#f3d9a4\" stroke=\"#10225e\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M11 25c3 2 15 2 18 0\" fill=\"none\" stroke=\"#d9b77a\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></svg>",
+  100:"<svg viewBox=\"0 0 40 40\" aria-hidden=\"true\"><rect x=\"2.5\" y=\"31\" width=\"35\" height=\"5\" rx=\"2\" fill=\"#9fb0d6\" stroke=\"#10225e\" stroke-width=\"1.6\"/><path d=\"M11 12l2.5-8\" stroke=\"#10225e\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M5 13h10l-1.6 18H6.6z\" fill=\"#ff4f73\" stroke=\"#10225e\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><g fill=\"#ffd23f\" stroke=\"#10225e\" stroke-width=\"1\"><rect x=\"26\" y=\"8\" width=\"2.6\" height=\"11\" rx=\".6\"/><rect x=\"29.2\" y=\"6\" width=\"2.6\" height=\"13\" rx=\".6\"/><rect x=\"32.4\" y=\"9\" width=\"2.6\" height=\"10\" rx=\".6\"/></g><path d=\"M24 17h13l-1.8 14h-9.4z\" fill=\"#e63946\" stroke=\"#10225e\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><circle cx=\"17.5\" cy=\"22\" r=\"2.2\" fill=\"#43a047\"/><circle cx=\"21.5\" cy=\"21.5\" r=\"2.2\" fill=\"#e63946\"/><path d=\"M14 23h12c0 5-2.6 8-6 8s-6-3-6-8z\" fill=\"#f3d9a4\" stroke=\"#10225e\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><path d=\"M20 1.5l1.3 2.7 3 .4-2.2 2.1.5 3-2.6-1.4-2.6 1.4.5-3-2.2-2.1 3-.4z\" fill=\"#ffd23f\" stroke=\"#10225e\" stroke-width=\"1\"/></svg>"
+};
+const ico=v=>`<span class="ico">${ICONS[v]||""}</span>`;
 /* share of players who gave the answer -> points (CLAUDE.md section 6) */
 const tierOf=pct=>pct>=.4?10:pct>=.2?25:pct>=.08?50:pct>=.02?75:100;
 
@@ -413,7 +424,7 @@ const dot=v=>`<span class="dot" style="--b:${TIERS[v].b};--c:${TIERS[v].c||"#102
 const cntTxt=s=>s.pct==null?TIERS[s.v].d:s.pct===0?"אף אחד עוד לא ענה את זה":s.pct<.01?"פחות מ־1% מכל השחקנים":`${Math.round(s.pct*100)}% מכל השחקנים`;
 // השם של הרמה תמיד יחד עם הנקודות שלה, למשל "ברד קטן +10"
 const tierTxt=v=>`${TIERS[v].n} +${v}`;
-const row=(it,s,cls)=>`<div class="row ${cls||""}"><span class="w">${esc(it.w)}</span><small><b>${tierTxt(s.v)}</b><br>${cntTxt(s)}</small>${dot(s.v)}</div>`;
+const row=(it,s,cls)=>`<div class="row ${cls||""}"><span class="w">${esc(it.w)}</span><small><b>${tierTxt(s.v)}</b><br>${cntTxt(s)}</small>${ico(s.v)}${dot(s.v)}</div>`;
 
 /* ---------- state ---------- */
 let S={best:0,run:null},cur=null,timer=0;
@@ -422,7 +433,7 @@ function save(){LS.set("blich-best",S.best)}
 function show(id){["s-start","s-play","s-sum","s-end"].forEach(s=>$(s).hidden=s!==id);scrollTo(0,0)}
 $("timer").innerHTML="<i></i>".repeat(T);
 const cells=[...$("timer").children];
-$("tiers").innerHTML=LV.slice().reverse().map(v=>`<div>${dot(v)}<span><b>${tierTxt(v)}</b> (${TIERS[v].d})</span></div>`).join("");
+$("tiers").innerHTML=LV.slice().reverse().map(v=>`<div>${dot(v)}${ico(v)}<span><b>${tierTxt(v)}</b> (${TIERS[v].d})</span></div>`).join("");
 $("qfoot").hidden=!SAMPLE_QUESTIONS;
 function note(){
   const sample=SAMPLE_QUESTIONS?"התשובות כרגע כלליות וזמניות, והתשובות האמיתיות של בליך ייכנסו בהמשך. ":"";
@@ -466,7 +477,7 @@ function endRound(){
   $("snum").textContent=`שאלה ${S.run.r} מתוך ${R}: ${q.p}`;
   $("stitle").textContent=`צברתם ${got}`;
   showToday(q,found[0]);
-  $("smiss").innerHTML=found.length?`${TIERS[pts(found[0])].n}<br>+${pts(found[0])}`:"0<br>נקודות";
+  $("smiss").innerHTML=found.length?`${ico(pts(found[0]))}${TIERS[pts(found[0])].n}<br>+${pts(found[0])}`:"0<br>נקודות";
   $("sbasis").textContent=sc.live?`הנקודות בשאלה הזאת לפי ${sc.n} שחקנים שענו לפניכם`:!DB.on?"":sc.n?`בשאלה הזאת ענו לפניכם ${sc.n} ${sc.n===1?"שחקן":"שחקנים"}. עד ${STORE.minPlayers} שחקנים הנקודות הן הערכה`:`אתם מהשחקנים הראשונים בשאלה הזאת, אז הנקודות הן הערכה`;
   $("sbasis").hidden=!$("sbasis").textContent;
   $("sfound").innerHTML=found.length?found.map(r).join(""):`<p class="hand" style="margin:6px 0">לא הייתה תשובה מהרשימה הפעם, אז 0 נקודות.</p>`;
